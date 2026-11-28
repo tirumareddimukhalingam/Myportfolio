@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEEPAK | Hacker Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --green: #00ff88;
+    --dark: #020807;
+    --panel: #07130f;
+    --white: #eafff5;
+}
+
+body {
+    background: var(--dark);
+    color: var(--white);
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+#matrix {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: .17;
+}
+
+/* INTRO VIDEO */
+
+#videoIntro {
+    position: fixed;
+    inset: 0;
+    background: black;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#videoIntro video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.intro-controls {
+    position: absolute;
+    bottom: 30px;
+    right: 25px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.intro-controls button {
+    padding: 13px 20px;
+    background: rgba(0,0,0,.8);
+    color: var(--green);
+    border: 1px solid var(--green);
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.intro-controls button:hover {
+    background: var(--green);
+    color: black;
+    box-shadow: 0 0 20px var(--green);
+}
+
+#startSound {
+    position: absolute;
+    background: rgba(0,0,0,.9);
+    color: var(--green);
+    border: 1px solid var(--green);
+    padding: 18px 25px;
+    border-radius: 10px;
+    font-size: 17px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+#videoIntro.hidden {
+    display: none;
+}
+
+/* HEADER */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(0,10,7,.94);
+    border-bottom: 1px solid #087b4b;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 27px;
+    color: var(--green);
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--green);
+}
+
+.menu {
+    display: none;
+    color: var(--green);
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* SECTIONS */
+
+section {
+    padding: 90px 10%;
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.terminal {
+    color: var(--green);
+    font-family: monospace;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(40px,6vw,70px);
+    margin-bottom: 15px;
+}
+
+.hero h1 span,
+.hero h2 span {
+    color: var(--green);
+}
+
+.hero h2 {
+    font-size: clamp(23px,3vw,35px);
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #b9c9c1;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    border: 1px solid var(--green);
+    border-radius: 30px;
+    color: var(--green);
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+    cursor: pointer;
+    background: transparent;
+}
+
+.btn:hover {
+    background: var(--green);
+    color: black;
+    box-shadow: 0 0 25px var(--green);
+}
+
+/* PROFILE PHOTO */
+
+.hacker {
+    width: min(380px,90%);
+    aspect-ratio: 1;
+    border: 2px solid var(--green);
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 0 35px #00ff8844;
+    animation: glow 3s infinite alternate;
+}
+
+.hacker img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+}
+
+@keyframes glow {
+    from {box-shadow: 0 0 15px #00ff8855;}
+    to {box-shadow: 0 0 45px #00ff88;}
+}
+
+/* ABOUT */
+
+.heading {
+    text-align: center;
+    color: var(--green);
+    font-size: 35px;
+    margin-bottom: 45px;
+}
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.about-box, .card {
+    background: var(--panel);
+    border: 1px solid #087b4b;
+    border-radius: 15px;
+    padding: 30px;
+    transition: .3s;
+}
+
+.about-box:hover, .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 20px #00ff8833;
+}
+
+.about-box p {
+    color: #b9c9c1;
+    line-height: 1.9;
+}
+
+/* SKILLS */
+
+.skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(130px,1fr));
+    gap: 20px;
+}
+
+.skill {
+    text-align: center;
+    background: var(--panel);
+    border: 1px solid var(--green);
+    padding: 25px 10px;
+    border-radius: 10px;
+    font-size: 18px;
+    transition: .3s;
+}
+
+.skill:hover {
+    background: var(--green);
+    color: black;
+    transform: scale(1.06);
+}
+
+/* PROJECTS */
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 25px;
+}
+
+.card h3 {
+    color: var(--green);
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #b9c9c1;
+    line-height: 1.7;
+}
+
+.card .btn {
+    margin-top: 20px;
+    padding: 10px 20px;
+}
+
+/* CONTACT */
+
+.contact {
+    max-width: 650px;
+    margin: auto;
+    display: grid;
+    gap: 15px;
+}
+
+.contact input,
+.contact textarea {
+    width: 100%;
+    padding: 15px;
+    background: var(--panel);
+    border: 1px solid #087b4b;
+    border-radius: 8px;
+    color: white;
+    font: inherit;
+}
+
+.contact textarea {
+    min-height: 130px;
+}
+
+.contact input:focus,
+.contact textarea:focus {
+    outline: 1px solid var(--green);
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid #087b4b;
+    color: #9db3a8;
+}
+
+footer span {
+    color: var(--green);
+}
+
+/* MOBILE */
+
+@media(max-width:768px) {
+    header {
+        padding: 15px 6%;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        right: 0;
+        width: 100%;
+        background: #020c08;
+        flex-direction: column;
+        text-align: center;
+        padding: 25px;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    section {
+        padding: 65px 7%;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .hacker {
+        width: 210px;
+    }
+
+    .buttons {
+        justify-content: center;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+    }
+
+    .heading {
+        font-size: 29px;
+    }
+
+    .intro-controls {
+        right: 10px;
+        left: 10px;
+        bottom: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<!-- VIDEO INTRO -->
+
+<div id="videoIntro">
+
+    <video id="introVideo" autoplay playsinline>
+        <source src="originalintro.mp4.mp4" type="video/mp4">
+    </video>
+
+    <button id="startSound">
+        ▶ START WITH SOUND
+    </button>
+
+    <div class="intro-controls">
+
+        <button id="soundBtn">🔊 SOUND ON</button>
+
+        <button id="skipBtn">SKIP INTRO »</button>
+
+    </div>
+
+</div>
+
+<!-- NAVIGATION -->
+
+<header>
+    <div class="logo">&lt;/&gt; Deepak</div>
+
+    <nav id="nav">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="menu" onclick="toggleMenu()">☰</div>
+</header>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="terminal">$ Welcome to my portfolio...</div>
+
+        <h1>Hi, I'm <span>Deepak</span></h1>
+
+        <h2>Ethical Hacker <span>& Developer</span></h2>
+
+        <p>
+            I turn ideas into secure solutions.
+            Exploring Cybersecurity, Programming
+            and Web Development.
+        </p>
+
+        <div class="buttons">
+            <a href="#about" class="btn">Explore More</a>
+            <a href="#contact" class="btn">Contact Me</a>
+        </div>
+
+    </div>
+
+    <div class="hacker">
+        <img src="deepu.jpeg" alt="Deepak Profile Photo">
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <h2 class="heading">About Me</h2>
+
+    <div class="about">
+
+        <div class="about-box">
+
+            <h2 style="color:#00ff88;margin-bottom:20px">
+                Who Am I?
+            </h2>
+
+            <p>
+                Hello! I'm Deepak, a Computer Science
+                Engineering student and aspiring
+                cybersecurity professional.
+
+                I enjoy learning programming,
+                developing websites and understanding
+                digital security.
+
+                My goal is to become a skilled
+                cybersecurity expert and developer.
+            </p>
+
+        </div>
+
+        <div class="about-box">
+
+            <h2 style="color:#00ff88;margin-bottom:20px">
+                My Mission
+            </h2>
+
+            <p>
+                THINK DIFFERENTLY.<br>
+                CODE SMARTLY.<br>
+                BUILD SECURELY.<br>
+                KEEP LEARNING.<br><br>
+
+                My mission is to use technology
+                creatively and responsibly.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+    <h2 class="heading">My Skills</h2>
+
+    <div class="skills">
+
+        <div class="skill">HTML</div>
+        <div class="skill">CSS</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">Python</div>
+        <div class="skill">C Programming</div>
+        <div class="skill">Java</div>
+        <div class="skill">Linux</div>
+        <div class="skill">Cybersecurity</div>
+        <div class="skill">Networking</div>
+        <div class="skill">Communication</div>
+        <div class="skill">SQL</div>
+        <div class="skill">Video Editing</div>
+        <div class="skill">YouTube</div>
+        <div class="skill">Gaming</div>
+        <div class="skill">Ethical Hacking</div>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+    <h2 class="heading">My Projects</h2>
+
+    <div class="projects">
+
+        <div class="card">
+            <h3>01. Portfolio Website</h3>
+            <p>A responsive personal portfolio website with a hacker theme.</p>
+            <a href="#home" class="btn">View Project</a>
+        </div>
+
+        <div class="card">
+            <h3>02. Password Analyzer</h3>
+            <p>A Python project that checks password strength.</p>
+            <a href="#skills" class="btn">View Project</a>
+        </div>
+
+        <div class="card">
+            <h3>03. Network Analyzer</h3>
+            <p>A learning project for understanding network traffic and protocols.</p>
+            <a href="#skills" class="btn">View Project</a>
+        </div>
+
+        <div class="card">
+            <h3>04. Smart Traffic Signal</h3>
+            <p>A smart system concept designed to improve traffic management.</p>
+            <a href="#skills" class="btn">View Project</a>
+        </div>
+
+        <div class="card">
+            <h3>05. ATM Machine</h3>
+            <p>A Python project for understanding how ATM systems work.</p>
+            <a href="#skills" class="btn">View Project</a>
+        </div>
+
+        <div class="card">
+            <h3>06. Simple Calculator</h3>
+            <p>A simple calculator designed to calculate mathematical operations.</p>
+            <a href="#skills" class="btn">View Project</a>
+        </div>
+
+        <div class="card">
+            <h3>07. Number Guessing Game</h3>
+            <p>A simple game created with Python.</p>
+            <a href="#skills" class="btn">View Project</a>
+        </div>
+
+        <div class="card">
+            <h3>08. To-Do List</h3>
+            <p>A Python project that helps users organize their tasks.</p>
+            <a href="#skills" class="btn">View Project</a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+    <h2 class="heading">Contact Me</h2>
+
+    <form class="contact" id="contactForm">
+
+        <input type="text" placeholder="Your Name" required>
+
+        <input type="email" placeholder="Your Email" required>
+
+        <textarea placeholder="Your Message" required></textarea>
+
+        <button class="btn" type="submit">
+            Send Message ➜
+        </button>
+
+        <p id="message" style="color:#00ff88"></p>
+
+    </form>
+
+</section>
+
+<footer>
+
+    <p>
+        © 2026 <span>Deepak</span> |
+        Built with HTML, CSS & JavaScript
+    </p>
+
+    <p>Think • Code • Secure</p>
+
+</footer>
+
+<script>
+
+/* VIDEO INTRO */
+
+const video = document.getElementById("introVideo");
+const videoIntro = document.getElementById("videoIntro");
+const startSound = document.getElementById("startSound");
+const soundBtn = document.getElementById("soundBtn");
+const skipBtn = document.getElementById("skipBtn");
+
+let soundEnabled = false;
+let introClosed = false;
+
+function closeIntro() {
+
+    if (introClosed) return;
+
+    introClosed = true;
+    video.pause();
+    videoIntro.classList.add("hidden");
+}
+
+function playWithSound() {
+
+    video.muted = false;
+    video.volume = 1;
+
+    video.play().then(() => {
+
+        soundEnabled = true;
+        startSound.style.display = "none";
+        soundBtn.textContent = "🔊 SOUND ON";
+
+    }).catch(() => {
+
+        video.muted = true;
+        startSound.style.display = "block";
+
+    });
+
+}
+
+// Try autoplay with sound first
+video.muted = false;
+
+video.play().then(() => {
+
+    soundEnabled = true;
+    startSound.style.display = "none";
+
+}).catch(() => {
+
+    // Browser blocked autoplay with sound
+    video.muted = true;
+    startSound.style.display = "block";
+
+    // Start video silently as fallback
+    video.play().catch(() => {});
+
+});
+
+// User clicks start
+startSound.addEventListener("click", () => {
+    playWithSound();
+});
+
+// Sound ON/OFF
+soundBtn.addEventListener("click", () => {
+
+    if (!soundEnabled) {
+        playWithSound();
+        return;
+    }
+
+    video.muted = !video.muted;
+
+    soundEnabled = !video.muted;
+
+    soundBtn.textContent = video.muted
+        ? "🔇 SOUND OFF"
+        : "🔊 SOUND ON";
+
+});
+
+// Skip intro
+skipBtn.addEventListener("click", closeIntro);
+
+// Video finishes
+video.addEventListener("ended", closeIntro);
+
+// Video error
+video.addEventListener("error", closeIntro);
+
+
+/* BUTTON CLICK SOUND EFFECT */
+
+let audioContext;
+
+function clickSound() {
+
+    const AudioContext =
+        window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContext) return;
+
+    if (!audioContext) {
+        audioContext = new AudioContext();
+    }
+
+    if (audioContext.state === "suspended") {
+        audioContext.resume();
+    }
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = "square";
+
+    oscillator.frequency.setValueAtTime(
+        650, audioContext.currentTime
+    );
+
+    oscillator.frequency.exponentialRampToValueAtTime(
+        180, audioContext.currentTime + 0.12
+    );
+
+    gain.gain.setValueAtTime(
+        0.07, audioContext.currentTime
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.001, audioContext.currentTime + 0.12
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + 0.12);
+}
+
+// Click sound for buttons and navigation links
+document.addEventListener("click", function(event) {
+
+    if (event.target.closest("button, .btn, nav a, .menu")) {
+        clickSound();
+    }
+
+});
+
+
+/* MOBILE MENU */
+
+function toggleMenu() {
+    document.getElementById("nav").classList.toggle("active");
+}
+
+function closeMenu() {
+    document.getElementById("nav").classList.remove("active");
+}
+
+document.querySelectorAll("nav a").forEach(link => {
+    link.addEventListener("click", closeMenu);
+});
+
+
+/* MATRIX BACKGROUND */
+
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+let fontSize = 16;
+let columns;
+let drops;
+
+function resizeCanvas() {
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    columns = Math.floor(canvas.width / fontSize);
+    drops = Array(columns).fill(1);
+
+}
+
+resizeCanvas();
+
+window.addEventListener("resize", resizeCanvas);
+
+const letters = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+function drawMatrix() {
+
+    ctx.fillStyle = "rgba(0,0,0,0.08)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#00ff88";
+    ctx.font = fontSize + "px monospace";
+
+    for (let i = 0; i < drops.length; i++) {
+
+        const char = letters[
+            Math.floor(Math.random() * letters.length)
+        ];
+
+        ctx.fillText(char, i * fontSize, drops[i] * fontSize);
+
+        if (
+            drops[i] * fontSize > canvas.height &&
+            Math.random() > 0.975
+        ) {
+            drops[i] = 0;
+        }
+
+        drops[i]++;
+    }
+
+}
+
+setInterval(drawMatrix, 45);
+
+
+/* CONTACT FORM DEMO */
+
+document.getElementById("contactForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    document.getElementById("message").textContent =
+        "Demo form submitted! Connect an email service to receive messages.";
+
+    this.reset();
+
+});
+
+</script>
+
+</body>
+</html>
